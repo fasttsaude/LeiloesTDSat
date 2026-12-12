@@ -1,13 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
-/**
- *
- * @author Adm
- */
-
 
 import java.sql.PreparedStatement;
 import java.sql.Connection;
@@ -20,7 +10,6 @@ public class ProdutosDAO {
     Connection conn;
     PreparedStatement prep;
     ResultSet resultset;
-    ArrayList<ProdutosDTO> listagem = new ArrayList<>();
 
     public void cadastrarProduto(ProdutosDTO produto) {
 
@@ -47,7 +36,6 @@ public class ProdutosDAO {
                     "Produto cadastrado com sucesso!");
 
         } catch (Exception erro) {
-
             JOptionPane.showMessageDialog(null,
                     "Erro ao cadastrar produto: " + erro.getMessage());
 
@@ -64,6 +52,50 @@ public class ProdutosDAO {
 
     public ArrayList<ProdutosDTO> listarProdutos() {
 
-        return listagem;
+        ArrayList<ProdutosDTO> lista = new ArrayList<>();
+
+        String sql = "SELECT * FROM produtos";
+
+        conn = new conectaDAO().connectDB();
+
+        if (conn == null) {
+            JOptionPane.showMessageDialog(null,
+                    "Não foi possível conectar ao banco de dados.");
+            return lista;
+        }
+
+        try {
+            prep = conn.prepareStatement(sql);
+            resultset = prep.executeQuery();
+
+            while (resultset.next()) {
+
+                ProdutosDTO produto = new ProdutosDTO();
+
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+
+                lista.add(produto);
+            }
+
+        } catch (Exception erro) {
+            JOptionPane.showMessageDialog(null,
+                    "Erro ao listar produtos: " + erro.getMessage());
+
+        } finally {
+            try {
+                if (resultset != null) resultset.close();
+                if (prep != null) prep.close();
+                if (conn != null) conn.close();
+            } catch (Exception erro) {
+                JOptionPane.showMessageDialog(null,
+                        "Erro ao fechar conexão: " + erro.getMessage());
+            }
+        }
+
+        return lista;
     }
 }
+
