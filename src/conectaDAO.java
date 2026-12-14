@@ -18,7 +18,7 @@ public class conectaDAO {
 
         } catch (Exception erro) {
             JOptionPane.showMessageDialog(null,
-                    "Erro ao conectar ao banco de dados: " + erro.getMessage());
+                    "Erro ConectaDAO: " + erro.getMessage());
         }
 
         return conn;

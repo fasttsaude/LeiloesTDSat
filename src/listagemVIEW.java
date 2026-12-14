@@ -11,6 +11,7 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author Adm
  */
+import javax.swing.JOptionPane;
 public class listagemVIEW extends javax.swing.JFrame {
 
     /**
@@ -136,12 +137,36 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
+         String id = id_produto_venda.getText().trim();
+
+    if (id.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Informe o ID do produto que deseja vender.",
+                "Atenção",
+                JOptionPane.WARNING_MESSAGE);
+        id_produto_venda.requestFocus();
+        return;
+    }
+
+    try {
+        int idProduto = Integer.parseInt(id);
+
         ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
+
+        produtosdao.venderProduto(idProduto);
+
         listarProdutos();
+
+        id_produto_venda.setText("");
+
+    } catch (NumberFormatException erro) {
+        JOptionPane.showMessageDialog(this,
+                "Informe um ID numérico válido.",
+                "ID inválido",
+                JOptionPane.ERROR_MESSAGE);
+        id_produto_venda.requestFocus();
+        id_produto_venda.selectAll();
+    }
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
