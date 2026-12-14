@@ -97,5 +97,50 @@ public class ProdutosDAO {
 
         return lista;
     }
+
+    // NOVA FUNCIONALIDADE: vender produto
+    public void venderProduto(int id) {
+
+        String sql = "UPDATE produtos SET status = ? WHERE id = ?";
+
+        conn = new conectaDAO().connectDB();
+
+        if (conn == null) {
+            JOptionPane.showMessageDialog(null,
+                    "Não foi possível conectar ao banco de dados.");
+            return;
+        }
+
+        try {
+            prep = conn.prepareStatement(sql);
+
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+
+            int linhasAlteradas = prep.executeUpdate();
+
+            if (linhasAlteradas > 0) {
+                JOptionPane.showMessageDialog(null,
+                        "Produto vendido com sucesso!");
+            } else {
+                JOptionPane.showMessageDialog(null,
+                        "Produto não encontrado.");
+            }
+
+        } catch (Exception erro) {
+            JOptionPane.showMessageDialog(null,
+                    "Erro ao vender produto: " + erro.getMessage());
+
+        } finally {
+            try {
+                if (prep != null) prep.close();
+                if (conn != null) conn.close();
+            } catch (Exception erro) {
+                JOptionPane.showMessageDialog(null,
+                        "Erro ao fechar conexão: " + erro.getMessage());
+            }
+        }
+    }
 }
+
 
